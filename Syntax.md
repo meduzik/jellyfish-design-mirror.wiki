@@ -11,7 +11,7 @@ Ideally we want the code to look somewhat like a text, and less like a string of
 EBNF:
 
 ```
-import-stmt = "import", module-designator, ["as", target-designator], [subset-import] ";" ;
+import-stmt = "import", module-designator, ["as", target-designator], [subset-import], ";" ;
 subset-import = "{", subset-import-item, {subset-import-item} ,"}" ;'
 subset-import-item = source-designator, ["as", target-designator], [subset-import] ;
 module-designator = literal-string;
@@ -31,4 +31,39 @@ import "std/math" {sin, cos, tan}; // Import names `sin`, `cos` and `tan` from `
 import "engine/log" as log {details::ExtraLevels as loglevels}; 
 // Import unit `log` from module `engine` as a local namespace `log`, 
 // and `details::ExtraLevels` symbol from the same unit as `loglevels` local symbol
+```
+
+# Using Statement
+
+```
+using-stmt = "using", qual-id, ["as", target-designator], [subset-import], ";";
+```
+
+# Namespace Statement
+
+```
+namespace-stmt = "namespace", qual-id, "{", namespace-contents, "}";
+qual-id = identifier, {"::", identifier};
+```
+
+Examples:
+
+```
+namespace foo {}
+// declares empty namespace `foo`
+
+namespace foo::bar {}
+// declares empty namespace `bar` inside namespace `foo`
+
+namespace foo {
+    namespace bar {
+    }
+}
+// same as before
+```
+
+# Struct Definition
+
+```
+struct-definition = "struct", qual-id, [generic-params], [where-clause], "{", struct-body, "}";
 ```
