@@ -47,4 +47,4 @@ function min[T](a b: T): T where Comparable[T];
 
 where one function works on a strict subset of the other.
 
-- Additionally, we might want to employ the same resolution strategy we use for overlapping typeclass instances, to make language more consistent.
+- Additionally, we might want to employ the same resolution strategy we use for overlapping typeclass instances, to make the language more consistent.
